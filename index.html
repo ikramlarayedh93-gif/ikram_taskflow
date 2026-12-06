@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Gestion des tâches</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        <h1>TaskFlow</h1>
+        <p>Organise ta journée, simplement.</p>
+    </div>
+
+    <div class="header-date">
+        <span>My Workspace</span>
+    </div>
+
+</header>
+<!-- STATISTICS -->
+<section class="statistics">
+
+    <div class="stat-card">
+
+        <h3>Total Tasks</h3>
+
+        <p id="totalTasks">0</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <h3>Completed</h3>
+
+        <p id="completedTasks">0</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <h3>Remaining</h3>
+
+        <p id="remainingTasks">0</p>
+
+    </div>
+
+</section>
+<!-- ADD TASK SECTION -->
+<section class="add-task-section">
+
+    <h2>Add a New Task</h2>
+
+    <form id="taskForm">
+
+        <div class="input-group">
+
+            <label for="taskInput">Task Name</label>
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What do you need to do?"
+                required
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label for="taskPriority">Priority</label>
+
+            <select id="taskPriority">
+
+                <option value="low">Low</option>
+
+                <option value="medium" selected>Medium</option>
+
+                <option value="high">High</option>
+
+            </select>
+
+        </div>
+
+
+        <button type="submit" id="addTaskButton">
+            + Add Task
+        </button>
+
+    </form>
+
+</section>
+<!-- FILTER AND SORT SECTION -->
+<section class="filter-section">
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            data-filter="all">
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            data-filter="active">
+            Active
+        </button>
+
+        <button
+            class="filter-btn"
+            data-filter="completed">
+            Completed
+        </button>
+
+    </div>
+
+
+    <div class="sort-section">
+
+        <label for="sortSelect">Sort by:</label>
+
+        <select id="sortSelect">
+
+            <option value="default">Default</option>
+
+            <option value="priority">Priority</option>
+
+            <option value="status">Status</option>
+
+        </select>
+
+    </div>
+
+</section>
+<!-- TASK LIST SECTION -->
+<section class="task-list-section">
+
+    <div class="task-list-header">
+
+        <h2>My Tasks</h2>
+
+        <span id="taskCount">0 tasks</span>
+
+    </div>
+
+
+    <ul id="taskList">
+
+        <!-- JavaScript will add tasks here -->
+
+    </ul>
+
+
+    <div id="emptyMessage" class="empty-message">
+
+        <h3>No tasks yet!</h3>
+
+        <p>Start by adding your first task.</p>
+
+    </div>
+
+</section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
