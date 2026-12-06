@@ -18,6 +18,9 @@ It helps users organize their daily activities by adding, completing, deleting, 
 - Save tasks automatically using LocalStorage.
 - Responsive design for desktop, tablet, and mobile.
 - CSS animations and interactive effects.
+- Set task deadlines and display creation dates.
+- Highlight overdue tasks and tasks due today.
+- Delete all completed tasks with one click.
 
 ## Technologies Used
 
