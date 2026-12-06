@@ -914,3 +914,28 @@ body {
 .task-dates .upcoming {
     color: #28A879;
 }
+/* CLEAR COMPLETED TASKS BUTTON */
+
+.clear-section {
+    display: flex;
+    justify-content: flex-end;
+    margin: 15px 0;
+}
+
+.clear-completed-btn {
+    background-color: #FFF0F0;
+    color: #D94350;
+    border: 1px solid #FFD5D5;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-completed-btn:hover {
+    background-color: #D94350;
+    color: white;
+    transform: translateY(-2px);
+}

@@ -375,4 +375,27 @@ function loadTasks() {
 }
 loadTasks();
 displayTasks();
+// CLEAR COMPLETED TASKS
+const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+
+clearCompletedBtn.addEventListener("click", function () {
+
+    const completedCount = tasks.filter(task => task.completed).length;
+
+    if (completedCount === 0) {
+        alert("There are no completed tasks to delete!");
+        return;
+    }
+
+    const confirmation = confirm(
+        "Are you sure you want to delete all completed tasks?"
+    );
+
+    if (confirmation) {
+        tasks = tasks.filter(task => !task.completed);
+
+        saveTasks();
+        displayTasks();
+    }
+});
 
