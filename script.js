@@ -21,6 +21,7 @@ const remainingTasks = document.getElementById("remainingTasks");
 const taskCount = document.getElementById("taskCount");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const sortSelect = document.getElementById("sortSelect");
+const dueDate = document.getElementById("dueDate");
 // =====================================
 // 2. TASKS ARRAY
 // =====================================
@@ -99,6 +100,63 @@ function displayTasks() {
         const title = document.createElement("span");
         title.textContent = task.title;
         title.className = "task-title";
+        // Create task dates
+const dates = document.createElement("div");
+
+dates.className = "task-dates";
+
+// Creation date
+const creationDate = document.createElement("small");
+
+creationDate.textContent =
+    "Created: " +
+    new Date(task.createdAt).toLocaleDateString("fr-FR");
+
+// Deadline
+const deadline = document.createElement("small");
+
+if (task.dueDate) {
+
+    deadline.textContent =
+        "Deadline: " +
+        new Date(task.dueDate + "T00:00:00")
+        .toLocaleDateString("fr-FR");
+
+    // Get today's date in YYYY-MM-DD format
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    const todayString = year + "-" + month + "-" + day;
+
+    // Check deadline status
+    if (!task.completed && task.dueDate < todayString) {
+
+        deadline.textContent += " - OVERDUE";
+        deadline.classList.add("overdue");
+
+    } else if (!task.completed && task.dueDate === todayString) {
+
+        deadline.textContent += " - DUE TODAY";
+        deadline.classList.add("due-today");
+
+    } else {
+
+        deadline.classList.add("upcoming");
+
+    }
+
+} else {
+
+    deadline.textContent = "No deadline";
+
+}
+
+dates.appendChild(creationDate);
+
+dates.appendChild(deadline);
 
         if (task.completed) {
             title.classList.add("completed");
@@ -117,8 +175,13 @@ function displayTasks() {
 
         // Add elements to the task
         li.appendChild(checkbox);
+
         li.appendChild(title);
+
+        li.appendChild(dates);
+
         li.appendChild(priority);
+
         li.appendChild(deleteButton);
 
         taskList.appendChild(li);
@@ -220,13 +283,17 @@ taskForm.addEventListener("submit", function(event) {
     // Create a new task object
     const newTask = {
 
-        id: Date.now(),
+    id: Date.now(),
 
-        title: title,
+    title: title,
 
-        priority: taskPriority.value,
+    priority: taskPriority.value,
 
-        completed: false
+    completed: false,
+
+    createdAt: new Date().toISOString(),
+
+    dueDate: dueDate.value
 
     };
 
@@ -242,6 +309,7 @@ taskForm.addEventListener("submit", function(event) {
 
     // Reset priority
     taskPriority.value = "medium";
+    dueDate.value = "";
 
 });
 // =====================================

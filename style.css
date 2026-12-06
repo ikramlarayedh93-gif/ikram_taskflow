@@ -885,3 +885,32 @@ body {
     }
 
 }
+/* TASK DATES */
+
+.task-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #85899B;
+    font-size: 12px;
+    min-width: 110px;
+}
+
+.task-dates small {
+    font-size: 12px;
+}
+/* DEADLINE STATUS */
+
+.task-dates .overdue {
+    color: #E65B65;
+    font-weight: bold;
+}
+
+.task-dates .due-today {
+    color: #F3A640;
+    font-weight: bold;
+}
+
+.task-dates .upcoming {
+    color: #28A879;
+}
