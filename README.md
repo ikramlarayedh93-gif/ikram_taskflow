@@ -64,3 +64,26 @@ https://ikramlarayedh93-gif.github.io/ikram_taskflow/
 ## Author
 
 Developed as an individual Front-End university project.
+## How to Use
+
+1. Enter a task title in the input field.
+2. Select a priority level.
+3. Optionally, choose a deadline.
+4. Click "Add Task" to create your task.
+5. Check the checkbox when a task is completed.
+6. Use the filters to display tasks by status.
+7. Use the sorting option to organize your tasks.
+8. Delete a task when it is no longer needed.
+
+## Data Storage
+
+TaskFlow uses the browser's Local Storage to save tasks.
+Your tasks remain available after refreshing the page
+on the same browser.
+
+## Project Structure
+
+- index.html: Application structure.
+- style.css: Design, layout, and animations.
+- script.js: Application logic and interactions.
+- README.md: Project documentation.
